@@ -1,0 +1,8 @@
+{
+  "what": "A generative sequencer for the rest of your rig. Four tracks, each Euclidean, random within one key, or steps of your own, sent to MIDI channels 1 to 4, with one track on CV and GATE. It follows a DAW, an external MIDI clock or the CLK IN jack, or runs its own clock. A small voice per track lets you hear it with nothing plugged in.",
+  "author": "CU_STE",
+  "kinds": ["groove"],
+  "image": "docs/card.png",
+  "color": "#FF5F1F",
+  "sounds": "own: the preview voices are synthesised in the firmware; it uses no samples"
+}
