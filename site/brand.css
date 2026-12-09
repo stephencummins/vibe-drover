@@ -1,0 +1,18 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* DROVER's page in the look its siblings share (Lo-FM, AISLING): paper, hairlines, Barlow Semi Condensed for display,
+   IBM Plex Mono for labels. Its own colour is the orange of track A. */
+:root { --paper: #ffffff; --panel: #f6f5f3; --ink: #111110; --mute: #6e6a64; --rule: #d9d6d1; --soft: #e8e5e1; --holly: #c2410c; --on-holly: #fff;
+  --sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --display: "Barlow Semi Condensed", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #0e0d0c; --panel: #161412; --ink: #f4efe6; --mute: #9a9087; --rule: #2a2622; --soft: #211e1b; --holly: #ff6a1f; --on-holly: #150a03; } }
+:root[data-theme="dark"] { --paper: #0e0d0c; --panel: #161412; --ink: #f4efe6; --mute: #9a9087; --rule: #2a2622; --soft: #211e1b; --holly: #ff6a1f; --on-holly: #150a03; }
+html { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
+body { margin: 0; background: var(--panel); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--holly); outline-offset: 2px; }
+a { color: inherit; text-decoration-color: var(--holly); text-underline-offset: 3px; }
+.sheet { position: relative; max-width: 1000px; margin: 24px auto; border: 1px solid var(--rule); background: var(--paper); }
+@media (max-width: 1040px) { .sheet { margin: 0; border-width: 0 0 1px; } }
+.btn { display: inline-block; font: 600 16px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; padding: 12px 18px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; background: none; cursor: pointer; }
+.btn.go { background: var(--holly); border-color: var(--holly); color: var(--on-holly); }
+.btn:hover { border-color: var(--holly); }

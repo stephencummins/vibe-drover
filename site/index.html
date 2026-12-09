@@ -10,151 +10,145 @@
 <meta property="og:image" content="https://drover.stephen8n.com/img/card.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="bar.css">
+<link rel="stylesheet" href="brand.css">
+<script>try { var t = localStorage.getItem("drover:theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <style>
-  @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url(fonts/Barlow-400.woff2) format("woff2"); }
-  @font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url(fonts/Barlow-600.woff2) format("woff2"); }
-  @font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url(fonts/BarlowSemiCondensed-700.woff2) format("woff2"); }
-  :root { --night: #0e0d0c; --pit: #161412; --rule: #2a2622; --dim: #3a3631; --mute: #9a9087; --cream: #f4efe6;
-          --a: #ff6a1f; --b: #3fe0d0; --c: #e8c22a; --d: #c77dff;
-          --cond: "Avenir Next Condensed", "Barlow Semi Condensed", "Arial Narrow", sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-  * { box-sizing: border-box; }
-  html { background: var(--night); color: var(--cream); font: 400 17px/1.55 "Barlow", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
-  body { margin: 0; }
-  a { color: inherit; text-decoration-color: var(--a); text-underline-offset: 3px; }
-  a:hover { color: var(--a); }
-  :focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); font: 13px/1 var(--mono); letter-spacing: .06em; color: var(--mute); }
-  .bar .home { display: inline-flex; align-items: center; gap: 10px; color: var(--cream); text-decoration: none; }
-  .bar img { width: 22px; height: 22px; display: block; }
-  .bar nav { display: flex; gap: 18px; }
-  .kick { font: 13px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin: 0 0 14px; }
-  h1, h2 { font-family: var(--cond); font-weight: 800; text-transform: uppercase; margin: 0; }
-  h1 { font-size: clamp(64px, 13vw, 148px); line-height: .86; letter-spacing: .06em; }
-  h2 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1; letter-spacing: .04em; }
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 48px; align-items: center; padding: 44px 0 52px; }
-  .stand { font-size: clamp(20px, 2.4vw, 25px); line-height: 1.3; max-width: 22ch; margin: 22px 0 26px; }
-  .stand b { font-weight: 600; color: var(--a); }
-  .acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
-  .btn { display: inline-block; font: 600 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 15px 18px; border: 1px solid var(--dim); color: var(--cream); background: none; cursor: pointer; }
-  .btn:hover { border-color: var(--cream); color: var(--cream); }
-  .btn.go { background: var(--a); border-color: var(--a); color: #150a03; }
-  .btn.go:hover { background: var(--cream); border-color: var(--cream); color: #150a03; }
-  .btn[aria-pressed="true"] { background: var(--cream); border-color: var(--cream); color: var(--night); }
-  .small { font-size: 14.5px; color: var(--mute); max-width: 46ch; }
-  .rings { width: 100%; max-width: 480px; margin: 0 auto; display: block; }
-  .herd { max-width: 480px; margin: 6px auto 0; }
-  .trk { display: grid; grid-template-columns: 22px minmax(0, 1fr) 64px; gap: 12px; align-items: center; font: 13px/1 var(--mono); padding: 5px 0; }
-  .trk b { font-weight: 600; }
-  .trk output { color: var(--mute); text-align: right; }
+  /* The page, set as Lo-FM's and AISLING's front pages are: one bar with the switch between the firmwares, a hairline
+     sheet with a header strip, a cover, then bands under a great outlined word. The cover is DROVER's own night, with
+     the four tracks' colours on it. */
+  .cover { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); border-bottom: 1px solid var(--rule); background: #0e0d0c; color: #f4efe6; }
+  @media (max-width: 760px) { .cover { grid-template-columns: minmax(0, 1fr); } }
+  .cover .words { padding: 26px 22px 24px; display: flex; flex-direction: column; }
+  .cover h1 { margin: 0; font: 600 clamp(72px, 14vw, 136px)/.86 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+  .cover .gloss { margin: 12px 0 0; font: 12.5px/1.5 var(--mono); letter-spacing: .045em; color: #9a9087; }
+  .cover .deck { margin: auto 0 0; padding-top: 34px; max-width: 20ch; font: 600 clamp(21px, 2.6vw, 26px)/1.22 var(--display); }
+  .cover .deck em { font-style: normal; color: #ff6a1f; }
+  .cover p.go { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .cover .btn { border-color: #f4efe6; color: #f4efe6; }
+  .cover .btn.go { background: #ff6a1f; border-color: #ff6a1f; color: #150a03; }
+  .cover .btn[aria-pressed="true"] { background: #f4efe6; color: #0e0d0c; }
+  .herd { background: #161412; padding: 18px 22px 22px; border-left: 1px solid #2a2622; }
+  @media (max-width: 760px) { .herd { border-left: 0; border-top: 1px solid #2a2622; } }
+  .rings { width: 100%; max-width: 380px; margin: 0 auto; display: block; }
+  .trk { display: grid; grid-template-columns: 18px minmax(0, 1fr) 62px; gap: 12px; align-items: center; font: 500 12.5px/1 var(--mono); padding: 4px 0; max-width: 380px; margin: 0 auto; }
+  .trk output { color: #9a9087; text-align: right; }
   .trk input { width: 100%; margin: 0; height: 22px; }
-  .herd .acts { margin-top: 12px; align-items: center; }
-  .herd .small { margin: 10px 0 0; }
-  section { padding: 46px 0; border-top: 1px solid var(--rule); }
-  .does { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 26px 0 0; padding: 0; list-style: none; }
-  .does li { padding: 16px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 14px; }
-  .does li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--k, var(--a)); margin-top: 7px; }
-  .does b { font-weight: 600; display: block; }
-  .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 26px 0 0; }
+  .herd p.go { max-width: 380px; margin: 12px auto 0; }
+  .herd .btn { font-size: 14px; padding: 10px 14px; }
+  .herd .note { max-width: 380px; margin: 12px auto 0; font: 12.5px/1.55 var(--mono); color: #9a9087; }
+
+  .band { padding: 26px 22px 30px; border-bottom: 1px solid var(--rule); }
+  .band.tint { background: var(--panel); }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 24px; margin: 0 0 20px; }
+  .num { font: 600 clamp(64px, 11vw, 112px)/.84 var(--display); letter-spacing: .01em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.5px var(--holly); }
+  .kick { margin: 0 0 4px; font: 12.5px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--holly); }
+  .head h2 { margin: 0; font: 600 clamp(30px, 5vw, 50px)/1 var(--display); letter-spacing: .01em; text-transform: uppercase; max-width: 16ch; }
+  .does { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 760px) { .does { grid-template-columns: minmax(0, 1fr); } }
+  .does li { padding: 13px 0; border-top: 1px solid var(--soft); display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 12px; font-size: 15.5px; }
+  .does li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--k); margin-top: 6px; }
+  .does b { display: block; font: 600 18px/1.25 var(--display); letter-spacing: .01em; }
+  .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 760px) { .screens { grid-template-columns: minmax(0, 1fr); } }
   figure { margin: 0; }
-  figure img { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 1px solid var(--rule); background: var(--pit); }
-  figcaption { font: 13px/1.4 var(--mono); color: var(--mute); margin-top: 9px; }
-  table { width: 100%; border-collapse: collapse; margin: 24px 0 0; }
-  th, td { text-align: left; vertical-align: top; padding: 11px 0; border-top: 1px solid var(--rule); }
-  th { font: 600 13.5px/1.5 var(--mono); letter-spacing: .03em; white-space: nowrap; padding-right: 26px; width: 1%; color: var(--cream); }
-  td { color: #d9d1c5; }
-  ol.steps { margin: 24px 0 0; padding: 0; list-style: none; counter-reset: n; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-  ol.steps li { counter-increment: n; border-top: 3px solid var(--k); padding-top: 12px; }
-  ol.steps li::before { content: counter(n); display: block; font: 800 34px/1 var(--cond); margin-bottom: 8px; }
-  footer { border-top: 1px solid var(--rule); padding: 26px 0 46px; font-size: 14.5px; color: var(--mute); }
-  footer p { margin: 0 0 6px; }
-  @media (max-width: 800px) {
-    .hero { grid-template-columns: minmax(0, 1fr); padding: 30px 0 38px; }
-    .does, .screens, ol.steps { grid-template-columns: minmax(0, 1fr); }
-    th { white-space: normal; width: 38%; padding-right: 14px; }
-    .bar nav a.wide { display: none; }
-  }
+  figure img { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 1px solid var(--rule); background: #0e0d0c; }
+  figcaption, .small { font: 13.5px/1.6 var(--mono); color: var(--mute); }
+  figcaption { margin-top: 8px; }
+  .small { margin: 14px 0 0; max-width: 60ch; }
+  .cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1px; background: var(--rule); border-bottom: 1px solid var(--rule); }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .cols section { background: var(--paper); padding: 22px 22px 26px; }
+  .cols h2 { font: 12.5px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--holly); font-weight: 400; margin: 0 0 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { padding: 7px 0; border-top: 1px solid var(--soft); vertical-align: top; text-align: left; }
+  th { font: 400 13.5px/1.6 var(--mono); padding-right: 16px; width: 40%; }
+  ol { margin: 0; padding-left: 20px; } ol li { margin-bottom: 8px; }
+  footer { padding: 18px 22px 22px; font: 12.5px/1.6 var(--mono); color: var(--mute); }
+  footer p { margin: 0 0 6px; max-width: 90ch; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
-    <a class="home" href="./"><img src="mark.svg" alt="" width="22" height="22">drover</a>
-    <nav aria-label="Elsewhere"><a href="https://github.com/stephencummins/vibe-drover">source</a><a class="wide" href="https://thefirmwarehub.com/">the firmware hub</a><a href="https://www.stephen8n.com/">by CU_STE</a></nav>
-  </header>
+<div class="sheet">
+<header class="sitebar">
+<a class="home" href="./" aria-current="page"><img src="mark.svg" alt=""><span class="name">DROVER</span><span class="by">by CU_STE</span></a>
+<nav class="kit" aria-label="Firmwares by CU_STE"><a href="https://aisling.stephen8n.com/" title="AISLING: Irish ambient for the FM-1 that plays itself">AISLING</a><a href="https://lofm.stephen8n.com/" title="Lo-FM: a lofi record player for the FM-1">LO-FM</a><a href="https://zodiac.stephen8n.com/" title="Zodiac: twelve signs that play themselves">ZODIAC</a><a href="./" title="DROVER: a generative sequencer for VIBE FM" aria-current="page">DROVER</a></nav>
+<nav class="pages" aria-label="DROVER's page"><a class="shop" href="https://github.com/stephencummins/vibe-drover/releases/latest/download/drover.zip">Download</a><a href="#does">what it does</a><a href="#controls">controls</a><a href="#install">install</a><a href="https://github.com/stephencummins/vibe-drover">source</a><button type="button" id="theme">theme</button></nav>
+</header>
+<div class="sitestrip"><span>drover · a generative sequencer for VIBE FM</span><span>by CU_STE · <a href="https://www.stephen8n.com">www.stephen8n.com</a></span></div>
 
   <main>
-    <div class="hero">
-      <div>
-        <p class="kick">A firmware for VIBE FM · 0.1</p>
-        <h1>Drover</h1>
-        <p class="stand">A generative sequencer. <b>It drives the rest of your rig.</b></p>
-        <p class="acts"><a class="btn go" href="https://github.com/stephencummins/vibe-drover/releases/latest/download/drover.zip">Download 0.1</a><a class="btn" href="#install">How to load it</a></p>
+    <div class="cover">
+      <div class="words">
+        <h1>DROVER</h1>
+        <p class="gloss">A firmware for VIBE FM · 0.1 · November 2026</p>
+        <p class="deck">A generative sequencer. <em>It drives the rest of your rig.</em></p>
+        <p class="go"><a class="btn go" href="https://github.com/stephencummins/vibe-drover/releases/latest/download/drover.zip">Download 0.1</a><a class="btn" href="#install">How to load it</a></p>
       </div>
-      <div>
+      <div class="herd" id="herd">
         <svg class="rings" id="rings" viewBox="0 0 680 680" role="img" aria-label="Four rings of steps, one for each track, with a hand sweeping round them"></svg>
-        <div class="herd" id="herd">
-          <div class="acts"><button type="button" class="btn" id="run" aria-pressed="true">Running</button><button type="button" class="btn" id="hear" aria-pressed="false">Hear it</button></div>
-          <p class="small">A sketch of the idea for this page, not the firmware itself: each ring is a track, and the slider sets how many of its steps sound, spread as evenly as they will go.</p>
-        </div>
+        <p class="go acts"><button type="button" class="btn" id="run" aria-pressed="true">Running</button><button type="button" class="btn" id="hear" aria-pressed="false">Hear it</button></p>
+        <p class="note">A sketch of the idea for this page, not the firmware itself: each ring is a track, and a slider sets how many of its steps sound, spread as evenly as they will go.</p>
       </div>
     </div>
 
-    <section aria-labelledby="doesh">
-      <p class="kick">What it does</p>
-      <h2 id="doesh">Four tracks, one key, any clock</h2>
+    <section class="band" id="does" aria-labelledby="doesh">
+      <div class="head"><div class="num" aria-hidden="true">A B C D</div>
+        <div><p class="kick">What it does</p><h2 id="doesh">Four tracks, one key, any clock</h2></div></div>
       <ul class="does">
-        <li style="--k: var(--a)"><span><b>Four tracks.</b> Each one is Euclidean, random within the key, or steps you set yourself.</span></li>
-        <li style="--k: var(--b)"><span><b>Out to your gear.</b> Each track goes to its own MIDI channel, 1 to 4 to begin with. One track also goes to CV and GATE.</span></li>
-        <li style="--k: var(--c)"><span><b>Follows the clock it finds.</b> A DAW first, then MIDI clock, then the CLK IN jack. With none of those it runs its own.</span></li>
-        <li style="--k: var(--d)"><span><b>Hear it by itself.</b> Each track has a small voice (pluck, bass, bell or blip), so it plays with nothing plugged in. Turn a voice off when it drives a synth.</span></li>
-        <li style="--k: var(--cream)"><span><b>One key for everything.</b> Play a key or send a MIDI note, and every track moves to it.</span></li>
-        <li style="--k: var(--dim)"><span><b>No samples.</b> The voices are made in the firmware. The source is on GitHub under Apache-2.0.</span></li>
+        <li style="--k: #ff6a1f"><span><b>Four tracks.</b> Each one is Euclidean, random within the key, or steps you set yourself.</span></li>
+        <li style="--k: #2bbfb0"><span><b>Out to your gear.</b> Each track goes to its own MIDI channel, 1 to 4 to begin with. One track also goes to CV and GATE.</span></li>
+        <li style="--k: #d9b21c"><span><b>Follows the clock it finds.</b> A DAW first, then MIDI clock, then the CLK IN jack. With none of those it runs its own.</span></li>
+        <li style="--k: #b866f5"><span><b>Hear it by itself.</b> Each track has a small voice (pluck, bass, bell or blip), so it plays with nothing plugged in. Turn a voice off when it drives a synth.</span></li>
+        <li style="--k: var(--ink)"><span><b>One key for everything.</b> Play a key or send a MIDI note, and every track moves to it.</span></li>
+        <li style="--k: var(--mute)"><span><b>No samples.</b> The voices are made in the firmware. The source is on GitHub under Apache-2.0.</span></li>
       </ul>
     </section>
 
-    <section aria-labelledby="screensh">
-      <p class="kick">On the screen</p>
-      <h2 id="screensh">Six pages, four values each</h2>
+    <section class="band tint" aria-labelledby="screensh">
+      <div class="head"><div class="num" aria-hidden="true">6×4</div>
+        <div><p class="kick">On the screen</p><h2 id="screensh">Six pages, four values each</h2></div></div>
       <div class="screens">
         <figure><img src="img/rhythm.png" width="480" height="320" alt="DROVER's RHYTHM page: four tracks as rows of steps, with the chosen track's four values along the bottom"><figcaption>RHYTHM: how each track makes its steps.</figcaption></figure>
         <figure><img src="img/seq.png" width="480" height="320" alt="DROVER's SEQ page: one track's steps, each with its own note" loading="lazy"><figcaption>SEQ: steps of your own, each with its note.</figcaption></figure>
       </div>
     </section>
 
-    <section aria-labelledby="controlsh">
-      <p class="kick">Controls</p>
-      <h2 id="controlsh">What every control does</h2>
-      <table>
-        <tr><th scope="row">K1 to K6, or the tabs</th><td>The pages: RHYTHM, NOTES, OUT, SOUND, GLOBAL, SEQ.</td></tr>
-        <tr><th scope="row">Encoders 1 to 4</th><td>The four values on the page.</td></tr>
-        <tr><th scope="row">F1 to F4</th><td>Pick track A, B, C or D.</td></tr>
-        <tr><th scope="row">F5 / F6</th><td>Mute the track / new notes for the track.</td></tr>
-        <tr><th scope="row">A / B</th><td>Pick the track / its preview voice.</td></tr>
-        <tr><th scope="row">PLAY, STOP, PEDAL</th><td>Run and stop its own clock.</td></tr>
-        <tr><th scope="row">Keys, or MIDI notes</th><td>Set the key for every track.</td></tr>
-        <tr><th scope="row">Pads</th><td>The track's steps. A tap switches the track to STEPS and turns the step on or off.</td></tr>
-        <tr><th scope="row">OCT − / +</th><td>The track's octave.</td></tr>
-        <tr><th scope="row">On the SEQ page</th><td>A or DATA picks a step, B sets its note, and pressing DATA turns it on or off.</td></tr>
-        <tr><th scope="row">HOME</th><td>Shows this list on the screen.</td></tr>
-      </table>
-    </section>
-
-    <section id="install" aria-labelledby="installh">
-      <p class="kick">Install</p>
-      <h2 id="installh">Two ways to load it</h2>
-      <ol class="steps">
-        <li style="--k: var(--a)"><b>Download it.</b> <a href="https://github.com/stephencummins/vibe-drover/releases/latest/download/drover.zip">drover.zip</a> for the plug-in, or <a href="https://github.com/stephencummins/vibe-drover/releases/latest/download/drover.wasm">drover.wasm</a> for the web player.</li>
-        <li style="--k: var(--b)"><b>In a DAW.</b> Drop drover.zip on the VIBE FM plug-in. DROVER follows the DAW's clock and sends its notes out as MIDI.</li>
-        <li style="--k: var(--c)"><b>In a browser.</b> Load drover.wasm in <a href="https://play.thefirmwarehub.com/">the hub's web player</a>. Press PLAY and it runs by its own clock.</li>
-      </ol>
-      <p class="small" style="margin-top: 22px">DROVER 0.1 was tried in the web player and in the VIBE FM plug-in in Ableton Live. It is listed on <a href="https://thefirmwarehub.com/">the firmware hub</a> among the VIBE FM firmwares.</p>
-    </section>
+    <div class="cols">
+      <section id="controls" aria-labelledby="controlsh">
+        <h2 id="controlsh">Controls</h2>
+        <table>
+          <tr><th scope="row">K1 to K6, or the tabs</th><td>The pages: RHYTHM, NOTES, OUT, SOUND, GLOBAL, SEQ.</td></tr>
+          <tr><th scope="row">Encoders 1 to 4</th><td>The four values on the page.</td></tr>
+          <tr><th scope="row">F1 to F4</th><td>Pick track A, B, C or D.</td></tr>
+          <tr><th scope="row">F5 / F6</th><td>Mute the track / new notes for the track.</td></tr>
+          <tr><th scope="row">A / B</th><td>Pick the track / its preview voice.</td></tr>
+          <tr><th scope="row">PLAY, STOP, PEDAL</th><td>Run and stop its own clock.</td></tr>
+          <tr><th scope="row">Keys, or MIDI notes</th><td>Set the key for every track.</td></tr>
+          <tr><th scope="row">Pads</th><td>The track's steps. A tap switches the track to STEPS and turns the step on or off.</td></tr>
+          <tr><th scope="row">OCT − / +</th><td>The track's octave.</td></tr>
+          <tr><th scope="row">On the SEQ page</th><td>A or DATA picks a step, B sets its note, and pressing DATA turns it on or off.</td></tr>
+          <tr><th scope="row">HOME</th><td>Shows this list on the screen.</td></tr>
+        </table>
+      </section>
+      <section id="install" aria-labelledby="installh">
+        <h2 id="installh">Install</h2>
+        <ol>
+          <li><b>Download it.</b> <a href="https://github.com/stephencummins/vibe-drover/releases/latest/download/drover.zip">drover.zip</a> for the plug-in, or <a href="https://github.com/stephencummins/vibe-drover/releases/latest/download/drover.wasm">drover.wasm</a> for the web player.</li>
+          <li><b>In a DAW.</b> Drop drover.zip on the VIBE FM plug-in. DROVER follows the DAW's clock and sends its notes out as MIDI.</li>
+          <li><b>In a browser.</b> Load drover.wasm in <a href="https://play.thefirmwarehub.com/">the hub's web player</a>. Press PLAY and it runs by its own clock.</li>
+        </ol>
+        <p class="small">DROVER 0.1 was tried in the web player and in the VIBE FM plug-in in Ableton Live. It is listed on <a href="https://thefirmwarehub.com/">the firmware hub</a> among the VIBE FM firmwares.</p>
+      </section>
+    </div>
   </main>
 
   <footer>
     <p>DROVER is free, under Apache-2.0. <a href="https://github.com/stephencummins/vibe-drover">Source and releases on GitHub</a>.</p>
-    <p>By CU_STE (Stephen Cummins). Other firmwares: <a href="https://aisling.stephen8n.com/">AISLING</a>, <a href="https://lofm.stephen8n.com/">Lo-FM</a>, <a href="https://zodiac.stephen8n.com/">Zodiac</a>.</p>
     <p>An independent firmware, offered as it is, without warranty.</p>
   </footer>
 </div>
@@ -227,6 +221,10 @@
     label();
   };
   document.addEventListener("visibilitychange", go);
+  document.getElementById("theme").addEventListener("click", function () {
+    var R = document.documentElement, dark = R.dataset.theme ? R.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    R.dataset.theme = dark ? "light" : "dark"; try { localStorage.setItem("drover:theme", R.dataset.theme); } catch (e) {}
+  });
   label(); go();
 })();
 </script>
