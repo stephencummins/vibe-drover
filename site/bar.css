@@ -6,7 +6,11 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --b-ground: #0e0d0c; --b-panel: #161412; --b-ink: #f4efe6; --b-mute: #9a9087; --b-rule: #2a2622; --b-red: #ff6a1f; --b-on: #150a03; } }
 :root[data-theme="dark"] { --b-ground: #0e0d0c; --b-panel: #161412; --b-ink: #f4efe6; --b-mute: #9a9087; --b-rule: #2a2622; --b-red: #ff6a1f; --b-on: #150a03; }
 .sitebar { --b-display: "Barlow Semi Condensed", "Helvetica Neue", Helvetica, Arial, sans-serif; --b-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: 0; padding: 8px 16px; max-width: none; background: var(--b-ground); border-bottom: 1px solid var(--b-rule); }
+  display: block; margin: 0; padding: 0; max-width: none; background: var(--b-ground); border-bottom: 1px solid var(--b-rule); }
+/* the bar runs edge to edge above the sheet, and its row is as wide as AISLING's: the sheet's 1148 and 16 either side */
+.sitebar-in { box-sizing: border-box; max-width: 1180px; margin: 0 auto; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px; }
+body > .sitestrip { box-sizing: border-box; max-width: 1148px; margin: 20px auto 0; border: 1px solid var(--b-rule); }
+@media (max-width: 1188px) { body > .sitestrip { margin-top: 0; border-width: 0 0 1px; } }
 .sitebar a { color: var(--b-ink); }
 .sitebar h1 { display: contents; margin: 0; font: inherit; }
 .sitebar .home { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
