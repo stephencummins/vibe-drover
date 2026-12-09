@@ -11,6 +11,22 @@ html { color-scheme: light dark; }
 body { margin: 0; background: var(--panel); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 2px solid var(--holly); outline-offset: 2px; }
 a { color: inherit; text-decoration-color: var(--holly); text-underline-offset: 3px; }
+/* the wall down the sides: pixel pictures of the four tracks' patterns, twinkling like a string of lights and now and
+   then changing, as Lo-FM's are its record covers */
+:root { --wall: 0.2; --tile: 96px; }
+:root[data-theme="dark"] { --wall: 0.3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wall: 0.3; } }
+.wall { position: fixed; inset: 0 -96px; z-index: -1; pointer-events: none; overflow: hidden; display: grid;
+  grid-template-columns: repeat(auto-fill, var(--tile)); grid-auto-rows: var(--tile); justify-content: center;
+  --m: linear-gradient(to right, #000 calc(50% - 634px), transparent calc(50% - 574px), transparent calc(50% + 574px), #000 calc(50% + 634px)); -webkit-mask-image: var(--m); mask-image: var(--m); }
+.wall i { position: relative; display: block; background: center / cover no-repeat; image-rendering: pixelated; opacity: var(--wall);
+  transition: opacity 1.6s ease, filter 1.6s ease; }
+.wall i::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; mix-blend-mode: screen;
+  background: radial-gradient(circle at 50% 50%, var(--glow, #ff6a1f) 0, transparent 70%); }
+.wall i.lit { opacity: calc(var(--wall) * 2.6); filter: saturate(1.3); }
+.wall i.lit::after { opacity: .55; }
+.wall i.swap { opacity: 0; }
+@media print { .wall { display: none; } }
 .sheet { position: relative; box-sizing: border-box; max-width: 1148px; margin: 20px auto 24px; border: 1px solid var(--rule); background: var(--paper); }
 @media (max-width: 1188px) { .sheet { margin: 0; border-width: 0 0 1px; } }
 .btn { display: inline-block; font: 600 16px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; padding: 12px 18px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; background: none; cursor: pointer; }

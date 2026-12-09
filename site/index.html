@@ -73,6 +73,7 @@
 </style>
 </head>
 <body>
+<div class="wall" id="wall" aria-hidden="true"></div>
 <header class="sitebar"><div class="sitebar-in">
 <a class="home" href="./" aria-current="page"><img src="mark.svg" alt=""><span class="name">DROVER</span><span class="by">by CU_STE</span></a>
 <nav class="kit" aria-label="Firmwares by CU_STE"><details class="parts"><summary>AISLING</summary><div class="menu"><a href="https://aisling.stephen8n.com/fm1/">FM-1<small>AISLING on the M-VAVE FM-1: the instrument, to install</small></a><a href="https://aisling.stephen8n.com/fx1/">FX-1<small>AISLING FX-1: an FM-1 as a USB effects box for a computer's sound</small></a><a href="https://aisling.stephen8n.com/smk37/">SMK-37<small>AISLING on the M-VAVE SMK-37 Elite: 37 keys, pads and faders</small></a><a href="https://aisling.stephen8n.com/voxbox/">VOXBOX<small>VOXBOX: a touch screen beside the FM-1, a kit you put together</small></a></div></details><a href="https://lofm.stephen8n.com/" title="Lo-FM: a lofi record player for the FM-1">LO-FM</a><a href="https://zodiac.stephen8n.com/" title="Zodiac: twelve signs that play themselves">ZODIAC</a><a href="./" title="DROVER: a generative sequencer for VIBE FM" aria-current="page">DROVER</a></nav>
@@ -227,6 +228,58 @@
     R.dataset.theme = dark ? "light" : "dark"; try { localStorage.setItem("drover:theme", R.dataset.theme); } catch (e) {}
   });
   label(); go();
+})();
+</script>
+<script>
+/* the wall down the sides: each tile a pixel picture of a pattern DROVER could play, either the four tracks as rows
+   of steps or one track as a ring, in the tracks' colours; they twinkle like lights and now and then change */
+(function () {
+  "use strict";
+  var wall = document.getElementById("wall"), COL = ["#ff6a1f", "#3fe0d0", "#e8c22a", "#c77dff"];
+  var GLOW = ["#ff6a1f", "#3fe0d0", "#e8c22a", "#c77dff", "#ffffff"], tiles = [], side = [], PICS = [];
+  function euclid(n, hits, rot) { var o = []; for (var i = 0; i < n; i++) o.push((((i + rot) * hits) % n) < hits); return o; }
+  function rnd(n) { return Math.random() * n | 0; }
+  function grid() {                          // four tracks, sixteen steps each
+    var c = document.createElement("canvas"); c.width = c.height = 16; var g = c.getContext("2d");
+    for (var t = 0; t < 4; t++) {
+      var steps = euclid(16, 2 + rnd(9), rnd(16));
+      g.fillStyle = COL[t];
+      steps.forEach(function (on, x) { if (on) g.fillRect(x, 4 * t + 1, 1, 3); });
+    }
+    return c.toDataURL();
+  }
+  function ring() {                          // one track round a ring, its hits lit and its rests dim
+    var c = document.createElement("canvas"); c.width = c.height = 16; var g = c.getContext("2d");
+    var col = COL[rnd(4)], n = [8, 12, 16][rnd(3)], steps = euclid(n, 2 + rnd(n / 2), rnd(n));
+    steps.forEach(function (on, i) {
+      var a = 2 * Math.PI * i / n, x = Math.round(7.5 + 6.2 * Math.sin(a)), y = Math.round(7.5 - 6.2 * Math.cos(a));
+      g.globalAlpha = on ? 1 : .35; g.fillStyle = on ? col : "#8a847c"; g.fillRect(x, y, 2, 2);
+    });
+    g.globalAlpha = 1; g.fillStyle = col; g.fillRect(7, 7, 2, 2);
+    return c.toDataURL();
+  }
+  for (var i = 0; i < 24; i++) PICS.push(i % 2 ? grid() : ring());
+  function one() { return "url(" + PICS[rnd(PICS.length)] + ")"; }
+  function fill() {
+    var s = 96, n = (Math.ceil(innerWidth / s) + 3) * (Math.ceil(innerHeight / s) + 1);
+    while (tiles.length < n) { var e = document.createElement("i"); e.style.backgroundImage = one(); wall.appendChild(e); tiles.push(e); }
+    while (tiles.length > n) wall.removeChild(tiles.pop());
+    var mid = innerWidth / 2;                // only the tiles out beside the sheet are worth lighting
+    side = tiles.filter(function (e) { var r = e.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - mid) > 564; });
+  }
+  fill(); addEventListener("resize", fill);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(function () {
+    if (!side.length || document.hidden) return;
+    var e = side[rnd(side.length)];
+    if (Math.random() < 0.22) {
+      e.classList.add("swap");
+      setTimeout(function () { e.style.backgroundImage = one(); e.classList.remove("swap"); }, 1600);
+    } else {
+      e.style.setProperty("--glow", GLOW[rnd(GLOW.length)]);
+      e.classList.add("lit");
+      setTimeout(function () { e.classList.remove("lit"); }, 1400 + Math.random() * 2200);
+    }
+  }, 260);
 })();
 </script>
 </body>
