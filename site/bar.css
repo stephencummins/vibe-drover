@@ -18,10 +18,22 @@ body > .sitestrip { box-sizing: border-box; max-width: 1148px; margin: 20px auto
 .sitebar .name { font: 600 21px/1 var(--b-display); letter-spacing: .14em; color: var(--b-ink); }
 .sitebar .by { font: 400 12.5px/1 var(--b-mono); letter-spacing: 0; color: var(--b-red); white-space: nowrap; }
 .sitebar .kit { display: flex; gap: 0; margin: 0; border: 1px solid var(--b-rule); font: 600 15px/1 var(--b-display); letter-spacing: .06em; }
-.sitebar .kit a { padding: 7px 11px 6px; text-decoration: none; white-space: nowrap; }
-.sitebar .kit a + a { border-left: 1px solid var(--b-rule); }
-.sitebar .kit a:hover { background: var(--b-panel); color: var(--b-red); }
-.sitebar .kit a[aria-current] { background: var(--b-red); color: var(--b-on); }
+.sitebar .kit { position: relative; }
+.sitebar .kit > a, .sitebar .parts > summary { padding: 7px 11px 6px; text-decoration: none; white-space: nowrap; }
+.sitebar .kit > * + * { border-left: 1px solid var(--b-rule); }
+.sitebar .kit > a:hover, .sitebar .parts > summary:hover, .sitebar .parts[open] > summary { background: var(--b-panel); color: var(--b-red); }
+.sitebar .kit > a[aria-current] { background: var(--b-red); color: var(--b-on); }
+/* AISLING's parts (FM-1, FX-1, SMK-37, VOXBOX) hang under its name, a menu, as on AISLING's own bar */
+.sitebar .parts { margin: 0; padding: 0; border: 0; background: none; }
+.sitebar .parts > summary { display: block; margin: 0; color: var(--b-ink); font: inherit; letter-spacing: inherit; cursor: pointer; list-style: none; user-select: none; -webkit-user-select: none; }
+.sitebar .parts > summary::-webkit-details-marker { display: none; }
+.sitebar .parts > summary::after { content: ""; display: inline-block; margin-left: 6px; border: 4px solid transparent; border-top-color: currentColor; border-bottom-width: 0; vertical-align: middle; opacity: .6; }
+.sitebar .parts[open] > summary::after { transform: rotate(180deg); }
+.sitebar .parts > .menu { position: absolute; top: calc(100% + 1px); left: -1px; z-index: 30; box-sizing: border-box; width: min(21rem, calc(100vw - 32px)); margin: 0; padding: 6px;
+  background: var(--b-ground); border: 1px solid var(--b-rule); box-shadow: 3px 3px 0 var(--b-rule); }
+.sitebar .parts > .menu a { display: block; padding: 8px 10px 9px; white-space: normal; text-decoration: none; font: 600 15px/1.1 var(--b-display); letter-spacing: .04em; color: var(--b-ink); }
+.sitebar .parts > .menu a small { display: block; margin-top: 4px; font: 400 11.5px/1.45 var(--b-mono); letter-spacing: 0; color: var(--b-mute); }
+.sitebar .parts > .menu a:hover, .sitebar .parts > .menu a:focus-visible { background: var(--b-panel); color: var(--b-red); }
 .sitebar .pages { margin: 0 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; font: 400 12.5px/1 var(--b-mono); letter-spacing: 0; }
 .sitebar .pages a, .sitebar .pages button { padding: 8px 0; color: var(--b-ink); background: none; border: 0; border-radius: 0; font: inherit; letter-spacing: inherit; cursor: pointer;
   font-size: 12.5px !important; 
