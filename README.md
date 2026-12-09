@@ -2,6 +2,8 @@
 
 A generative sequencer firmware for VIBE FM. It drives the rest of your rig.
 
+Its page: **[drover.stephen8n.com](https://drover.stephen8n.com/)**.
+
 ![DROVER's RHYTHM page](docs/screen.png)
 
 - **Four tracks.** Each one is Euclidean, random within the key, or steps you set yourself.
@@ -42,6 +44,16 @@ node tools/vibe-check.mjs build/drover.wasm
 ```
 
 Test scripts for the SDK's runner are in `test/`.
+
+## The page
+
+`site/` is the page at drover.stephen8n.com (Cloudflare Pages, project `drover`). To publish it, from a folder that holds a copy of `site/` and a `package.json`:
+
+```sh
+npx wrangler pages deploy site --project-name drover --branch main
+```
+
+The fonts in `site/fonts` are Barlow, under the SIL Open Font License (`site/fonts/OFL.txt`).
 
 ## Licence
 

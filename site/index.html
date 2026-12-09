@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DROVER: a generative sequencer for VIBE FM</title>
+<meta name="description" content="DROVER is a firmware for VIBE FM: four generative tracks, Euclidean, random within one key, or steps of your own, sent to MIDI, CV and GATE.">
+<meta property="og:title" content="DROVER: a generative sequencer for VIBE FM">
+<meta property="og:description" content="Four generative tracks, sent to MIDI, CV and GATE. It drives the rest of your rig.">
+<meta property="og:image" content="https://drover.stephen8n.com/img/card.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url(fonts/Barlow-400.woff2) format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url(fonts/Barlow-600.woff2) format("woff2"); }
+  @font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url(fonts/BarlowSemiCondensed-700.woff2) format("woff2"); }
+  :root { --night: #0e0d0c; --pit: #161412; --rule: #2a2622; --dim: #3a3631; --mute: #9a9087; --cream: #f4efe6;
+          --a: #ff6a1f; --b: #3fe0d0; --c: #e8c22a; --d: #c77dff;
+          --cond: "Avenir Next Condensed", "Barlow Semi Condensed", "Arial Narrow", sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  * { box-sizing: border-box; }
+  html { background: var(--night); color: var(--cream); font: 400 17px/1.55 "Barlow", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; }
+  a { color: inherit; text-decoration-color: var(--a); text-underline-offset: 3px; }
+  a:hover { color: var(--a); }
+  :focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); font: 13px/1 var(--mono); letter-spacing: .06em; color: var(--mute); }
+  .bar .home { display: inline-flex; align-items: center; gap: 10px; color: var(--cream); text-decoration: none; }
+  .bar img { width: 22px; height: 22px; display: block; }
+  .bar nav { display: flex; gap: 18px; }
+  .kick { font: 13px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin: 0 0 14px; }
+  h1, h2 { font-family: var(--cond); font-weight: 800; text-transform: uppercase; margin: 0; }
+  h1 { font-size: clamp(64px, 13vw, 148px); line-height: .86; letter-spacing: .06em; }
+  h2 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1; letter-spacing: .04em; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 48px; align-items: center; padding: 44px 0 52px; }
+  .stand { font-size: clamp(20px, 2.4vw, 25px); line-height: 1.3; max-width: 22ch; margin: 22px 0 26px; }
+  .stand b { font-weight: 600; color: var(--a); }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+  .btn { display: inline-block; font: 600 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 15px 18px; border: 1px solid var(--dim); color: var(--cream); background: none; cursor: pointer; }
+  .btn:hover { border-color: var(--cream); color: var(--cream); }
+  .btn.go { background: var(--a); border-color: var(--a); color: #150a03; }
+  .btn.go:hover { background: var(--cream); border-color: var(--cream); color: #150a03; }
+  .btn[aria-pressed="true"] { background: var(--cream); border-color: var(--cream); color: var(--night); }
+  .small { font-size: 14.5px; color: var(--mute); max-width: 46ch; }
+  .rings { width: 100%; max-width: 480px; margin: 0 auto; display: block; }
+  .herd { max-width: 480px; margin: 6px auto 0; }
+  .trk { display: grid; grid-template-columns: 22px minmax(0, 1fr) 64px; gap: 12px; align-items: center; font: 13px/1 var(--mono); padding: 5px 0; }
+  .trk b { font-weight: 600; }
+  .trk output { color: var(--mute); text-align: right; }
+  .trk input { width: 100%; margin: 0; height: 22px; }
+  .herd .acts { margin-top: 12px; align-items: center; }
+  .herd .small { margin: 10px 0 0; }
+  section { padding: 46px 0; border-top: 1px solid var(--rule); }
+  .does { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .does li { padding: 16px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 14px; }
+  .does li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--k, var(--a)); margin-top: 7px; }
+  .does b { font-weight: 600; display: block; }
+  .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 26px 0 0; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 1px solid var(--rule); background: var(--pit); }
+  figcaption { font: 13px/1.4 var(--mono); color: var(--mute); margin-top: 9px; }
+  table { width: 100%; border-collapse: collapse; margin: 24px 0 0; }
+  th, td { text-align: left; vertical-align: top; padding: 11px 0; border-top: 1px solid var(--rule); }
+  th { font: 600 13.5px/1.5 var(--mono); letter-spacing: .03em; white-space: nowrap; padding-right: 26px; width: 1%; color: var(--cream); }
+  td { color: #d9d1c5; }
+  ol.steps { margin: 24px 0 0; padding: 0; list-style: none; counter-reset: n; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  ol.steps li { counter-increment: n; border-top: 3px solid var(--k); padding-top: 12px; }
+  ol.steps li::before { content: counter(n); display: block; font: 800 34px/1 var(--cond); margin-bottom: 8px; }
+  footer { border-top: 1px solid var(--rule); padding: 26px 0 46px; font-size: 14.5px; color: var(--mute); }
+  footer p { margin: 0 0 6px; }
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: minmax(0, 1fr); padding: 30px 0 38px; }
+    .does, .screens, ol.steps { grid-template-columns: minmax(0, 1fr); }
+    th { white-space: normal; width: 38%; padding-right: 14px; }
+    .bar nav a.wide { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="home" href="./"><img src="mark.svg" alt="" width="22" height="22">drover</a>
+    <nav aria-label="Elsewhere"><a href="https://github.com/stephencummins/vibe-drover">source</a><a class="wide" href="https://thefirmwarehub.com/">the firmware hub</a><a href="https://www.stephen8n.com/">by CU_STE</a></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <p class="kick">A firmware for VIBE FM · 0.1</p>
+        <h1>Drover</h1>
+        <p class="stand">A generative sequencer. <b>It drives the rest of your rig.</b></p>
+        <p class="acts"><a class="btn go" href="https://github.com/stephencummins/vibe-drover/releases/latest/download/drover.zip">Download 0.1</a><a class="btn" href="#install">How to load it</a></p>
+      </div>
+      <div>
+        <svg class="rings" id="rings" viewBox="0 0 680 680" role="img" aria-label="Four rings of steps, one for each track, with a hand sweeping round them"></svg>
+        <div class="herd" id="herd">
+          <div class="acts"><button type="button" class="btn" id="run" aria-pressed="true">Running</button><button type="button" class="btn" id="hear" aria-pressed="false">Hear it</button></div>
+          <p class="small">A sketch of the idea for this page, not the firmware itself: each ring is a track, and the slider sets how many of its steps sound, spread as evenly as they will go.</p>
+        </div>
+      </div>
+    </div>
+
+    <section aria-labelledby="doesh">
+      <p class="kick">What it does</p>
+      <h2 id="doesh">Four tracks, one key, any clock</h2>
+      <ul class="does">
+        <li style="--k: var(--a)"><span><b>Four tracks.</b> Each one is Euclidean, random within the key, or steps you set yourself.</span></li>
+        <li style="--k: var(--b)"><span><b>Out to your gear.</b> Each track goes to its own MIDI channel, 1 to 4 to begin with. One track also goes to CV and GATE.</span></li>
+        <li style="--k: var(--c)"><span><b>Follows the clock it finds.</b> A DAW first, then MIDI clock, then the CLK IN jack. With none of those it runs its own.</span></li>
+        <li style="--k: var(--d)"><span><b>Hear it by itself.</b> Each track has a small voice (pluck, bass, bell or blip), so it plays with nothing plugged in. Turn a voice off when it drives a synth.</span></li>
+        <li style="--k: var(--cream)"><span><b>One key for everything.</b> Play a key or send a MIDI note, and every track moves to it.</span></li>
+        <li style="--k: var(--dim)"><span><b>No samples.</b> The voices are made in the firmware. The source is on GitHub under Apache-2.0.</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="screensh">
+      <p class="kick">On the screen</p>
+      <h2 id="screensh">Six pages, four values each</h2>
+      <div class="screens">
+        <figure><img src="img/rhythm.png" width="480" height="320" alt="DROVER's RHYTHM page: four tracks as rows of steps, with the chosen track's four values along the bottom"><figcaption>RHYTHM: how each track makes its steps.</figcaption></figure>
+        <figure><img src="img/seq.png" width="480" height="320" alt="DROVER's SEQ page: one track's steps, each with its own note" loading="lazy"><figcaption>SEQ: steps of your own, each with its note.</figcaption></figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="controlsh">
+      <p class="kick">Controls</p>
+      <h2 id="controlsh">What every control does</h2>
+      <table>
+        <tr><th scope="row">K1 to K6, or the tabs</th><td>The pages: RHYTHM, NOTES, OUT, SOUND, GLOBAL, SEQ.</td></tr>
+        <tr><th scope="row">Encoders 1 to 4</th><td>The four values on the page.</td></tr>
+        <tr><th scope="row">F1 to F4</th><td>Pick track A, B, C or D.</td></tr>
+        <tr><th scope="row">F5 / F6</th><td>Mute the track / new notes for the track.</td></tr>
+        <tr><th scope="row">A / B</th><td>Pick the track / its preview voice.</td></tr>
+        <tr><th scope="row">PLAY, STOP, PEDAL</th><td>Run and stop its own clock.</td></tr>
+        <tr><th scope="row">Keys, or MIDI notes</th><td>Set the key for every track.</td></tr>
+        <tr><th scope="row">Pads</th><td>The track's steps. A tap switches the track to STEPS and turns the step on or off.</td></tr>
+        <tr><th scope="row">OCT − / +</th><td>The track's octave.</td></tr>
+        <tr><th scope="row">On the SEQ page</th><td>A or DATA picks a step, B sets its note, and pressing DATA turns it on or off.</td></tr>
+        <tr><th scope="row">HOME</th><td>Shows this list on the screen.</td></tr>
+      </table>
+    </section>
+
+    <section id="install" aria-labelledby="installh">
+      <p class="kick">Install</p>
+      <h2 id="installh">Two ways to load it</h2>
+      <ol class="steps">
+        <li style="--k: var(--a)"><b>Download it.</b> <a href="https://github.com/stephencummins/vibe-drover/releases/latest/download/drover.zip">drover.zip</a> for the plug-in, or <a href="https://github.com/stephencummins/vibe-drover/releases/latest/download/drover.wasm">drover.wasm</a> for the web player.</li>
+        <li style="--k: var(--b)"><b>In a DAW.</b> Drop drover.zip on the VIBE FM plug-in. DROVER follows the DAW's clock and sends its notes out as MIDI.</li>
+        <li style="--k: var(--c)"><b>In a browser.</b> Load drover.wasm in <a href="https://play.thefirmwarehub.com/">the hub's web player</a>. Press PLAY and it runs by its own clock.</li>
+      </ol>
+      <p class="small" style="margin-top: 22px">DROVER 0.1 was tried in the web player and in the VIBE FM plug-in in Ableton Live. It is listed on <a href="https://thefirmwarehub.com/">the firmware hub</a> among the VIBE FM firmwares.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>DROVER is free, under Apache-2.0. <a href="https://github.com/stephencummins/vibe-drover">Source and releases on GitHub</a>.</p>
+    <p>By CU_STE (Stephen Cummins). Other firmwares: <a href="https://aisling.stephen8n.com/">AISLING</a>, <a href="https://lofm.stephen8n.com/">Lo-FM</a>, <a href="https://zodiac.stephen8n.com/">Zodiac</a>.</p>
+    <p>An independent firmware, offered as it is, without warranty.</p>
+  </footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg", svg = document.getElementById("rings"), herd = document.getElementById("herd");
+  var T = [{ k: "A", n: 16, hits: 5, r: 300, col: "#ff6a1f", voice: "pluck", oct: 1 },
+           { k: "B", n: 16, hits: 7, r: 235, col: "#3fe0d0", voice: "blip", oct: 2 },
+           { k: "C", n: 12, hits: 4, r: 170, col: "#e8c22a", voice: "bell", oct: 2 },
+           { k: "D", n: 8, hits: 3, r: 105, col: "#c77dff", voice: "bass", oct: 0 }];
+  var KEY = [0, 3, 5, 7, 10], BAR = 4 * 60 / 112;              // D minor, five notes of it; a bar at 112
+  function el(name, at) { var e = document.createElementNS(NS, name); for (var k in at) e.setAttribute(k, at[k]); return e; }
+  function on(t, i) { return t.hits > 0 && (i * t.hits) % t.n < t.hits; }
+  function note(t, i) { var h = (i * 2654435761 + t.r * 40503) >>> 0; h ^= h >>> 13; return 38 + 12 * t.oct + KEY[h % 5] + (h >>> 8 & 1 ? 12 : 0); }
+  T.forEach(function (t, ti) {
+    svg.appendChild(el("circle", { cx: 340, cy: 340, r: t.r, fill: "none", stroke: "#26231f", "stroke-width": 4 }));
+    t.dots = [];
+    for (var i = 0; i < t.n; i++) {
+      var a = 2 * Math.PI * i / t.n, d = el("circle", { cx: 340 + t.r * Math.sin(a), cy: 340 - t.r * Math.cos(a), r: 9, fill: "#3a3631" });
+      svg.appendChild(d); t.dots.push(d);
+    }
+    var row = document.createElement("label"); row.className = "trk";
+    row.innerHTML = '<b style="color:' + t.col + '">' + t.k + '</b><input type="range" min="0" max="' + t.n + '" value="' + t.hits + '" style="accent-color:' + t.col + '" aria-label="Track ' + t.k + ': how many of its ' + t.n + ' steps sound"><output></output>';
+    herd.insertBefore(row, herd.querySelector(".acts"));
+    t.out = row.querySelector("output");
+    row.querySelector("input").addEventListener("input", function () { t.hits = +this.value; paint(t); });
+    paint(t);
+  });
+  var hand = el("line", { x1: 340, y1: 340, x2: 340, y2: 10, stroke: "#f4efe6", "stroke-width": 8, "stroke-linecap": "round" });
+  svg.appendChild(hand); svg.appendChild(el("circle", { cx: 340, cy: 340, r: 16, fill: "#f4efe6" }));
+  function paint(t) {
+    t.dots.forEach(function (d, i) { var h = on(t, i); d.setAttribute("r", h ? 24 : 9); d.setAttribute("fill", h ? t.col : "#3a3631"); });
+    t.out.textContent = t.hits + " of " + t.n;
+  }
+
+  // the sound: four small voices, as the firmware has, made here with what a browser offers
+  var ac = null, hearing = false;
+  function play(t, i) {
+    if (!hearing || !ac) return;
+    var f = 440 * Math.pow(2, (note(t, i) - 69) / 12), now = ac.currentTime, g = ac.createGain(), o = ac.createOscillator();
+    var len = { pluck: 0.32, blip: 0.09, bell: 0.9, bass: 0.4 }[t.voice], vol = { pluck: 0.16, blip: 0.07, bell: 0.09, bass: 0.26 }[t.voice];
+    o.type = { pluck: "triangle", blip: "square", bell: "sine", bass: "sine" }[t.voice]; o.frequency.value = f;
+    g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(vol, now + 0.004); g.gain.exponentialRampToValueAtTime(0.0005, now + len);
+    o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + len + 0.02);
+    if (t.voice === "bell") { var o2 = ac.createOscillator(), g2 = ac.createGain(); o2.frequency.value = f * 2.76; g2.gain.setValueAtTime(vol * 0.4, now); g2.gain.exponentialRampToValueAtTime(0.0005, now + len * 0.5); o2.connect(g2); g2.connect(ac.destination); o2.start(now); o2.stop(now + len); }
+  }
+
+  var running = !matchMedia("(prefers-reduced-motion: reduce)").matches, at = 0, last = 0, raf = 0;
+  function frame(now) {
+    raf = 0;
+    if (!running || document.hidden) { last = 0; return; }
+    raf = requestAnimationFrame(frame);
+    var dt = last ? Math.min((now - last) / 1000, 0.1) : 0, was = at; last = now;
+    at = (at + dt / BAR) % 1;
+    hand.setAttribute("transform", "rotate(" + (at * 360).toFixed(2) + " 340 340)");
+    T.forEach(function (t) {
+      var a = Math.floor(was * t.n), b = Math.floor(at * t.n);
+      if (a === b && dt) return;
+      if (on(t, b)) { play(t, b); var d = t.dots[b]; d.setAttribute("fill", "#f4efe6"); setTimeout(function () { if (on(t, b)) d.setAttribute("fill", t.col); }, 110); }
+    });
+  }
+  function go() { if (running && !raf) raf = requestAnimationFrame(frame); }
+  var run = document.getElementById("run"), hear = document.getElementById("hear");
+  function label() { run.setAttribute("aria-pressed", running); run.textContent = running ? "Running" : "Stopped"; hear.setAttribute("aria-pressed", hearing); hear.textContent = hearing ? "Sound on" : "Hear it"; }
+  run.onclick = function () { running = !running; label(); go(); };
+  hear.onclick = function () {
+    hearing = !hearing;
+    if (hearing) { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); if (!running) { running = true; go(); } }
+    label();
+  };
+  document.addEventListener("visibilitychange", go);
+  label(); go();
+})();
+</script>
+</body>
+</html>
