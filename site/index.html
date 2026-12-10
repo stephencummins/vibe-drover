@@ -92,9 +92,9 @@
         <p class="go"><a class="btn go" href="https://github.com/stephencummins/vibe-drover/releases/latest/download/drover.zip">Download 0.1</a><a class="btn" href="#install">How to load it</a></p>
       </div>
       <div class="herd" id="herd">
-        <svg class="rings" id="rings" viewBox="0 0 680 680" role="img" aria-label="Four rings of steps, one for each track, with a hand sweeping round them"></svg>
+        <svg class="rings" id="rings" viewBox="0 0 680 680" role="img" aria-label="A dartboard of steps: each band of it a track, its hits in the track's colour, with a beam sweeping round"></svg>
         <p class="go acts"><button type="button" class="btn" id="run" aria-pressed="true">Running</button><button type="button" class="btn" id="hear" aria-pressed="false">Hear it</button></p>
-        <p class="note">A sketch of the idea for this page, not the firmware itself: each ring is a track, and a slider sets how many of its steps sound, spread as evenly as they will go.</p>
+        <p class="note">A sketch of the idea for this page, not the firmware itself: each band of the board is a track, and a slider sets how many of its steps sound, spread as evenly as they will go.</p>
       </div>
     </div>
 
@@ -158,20 +158,31 @@
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg", svg = document.getElementById("rings"), herd = document.getElementById("herd");
-  var T = [{ k: "A", n: 16, hits: 5, r: 300, col: "#ff6a1f", voice: "pluck", oct: 1 },
-           { k: "B", n: 16, hits: 7, r: 235, col: "#3fe0d0", voice: "blip", oct: 2 },
-           { k: "C", n: 12, hits: 4, r: 170, col: "#e8c22a", voice: "bell", oct: 2 },
-           { k: "D", n: 8, hits: 3, r: 105, col: "#c77dff", voice: "bass", oct: 0 }];
+  // the board, outside in, as a dartboard's proportions: each track a band of wedges, its rests in the board's own colours
+  var R = 270, SINGLE = ["#16130f", "#e3d6bb"], RING = ["#5e1a14", "#163f2b"], WIRE = "#9c968c";
+  var T = [{ k: "A", n: 16, hits: 5, r: [0.93, 1.00], rest: RING, col: "#ff6a1f", voice: "pluck", oct: 1 },
+           { k: "B", n: 16, hits: 7, r: [0.62, 0.93], rest: SINGLE, col: "#3fe0d0", voice: "blip", oct: 2 },
+           { k: "C", n: 12, hits: 4, r: [0.55, 0.62], rest: RING, col: "#e8c22a", voice: "bell", oct: 2 },
+           { k: "D", n: 8, hits: 3, r: [0.12, 0.55], rest: SINGLE, col: "#c77dff", voice: "bass", oct: 0 }];
   var KEY = [0, 3, 5, 7, 10], BAR = 4 * 60 / 112;              // D minor, five notes of it; a bar at 112
   function el(name, at) { var e = document.createElementNS(NS, name); for (var k in at) e.setAttribute(k, at[k]); return e; }
   function on(t, i) { return t.hits > 0 && (i * t.hits) % t.n < t.hits; }
-  function note(t, i) { var h = (i * 2654435761 + t.r * 40503) >>> 0; h ^= h >>> 13; return 38 + 12 * t.oct + KEY[h % 5] + (h >>> 8 & 1 ? 12 : 0); }
-  T.forEach(function (t, ti) {
-    svg.appendChild(el("circle", { cx: 340, cy: 340, r: t.r, fill: "none", stroke: "#26231f", "stroke-width": 4 }));
-    t.dots = [];
-    for (var i = 0; i < t.n; i++) {
-      var a = 2 * Math.PI * i / t.n, d = el("circle", { cx: 340 + t.r * Math.sin(a), cy: 340 - t.r * Math.cos(a), r: 9, fill: "#3a3631" });
-      svg.appendChild(d); t.dots.push(d);
+  function note(t, i) { var h = (i * 2654435761 + t.n * 40503 + t.k.charCodeAt(0) * 977) >>> 0; h ^= h >>> 13; return 38 + 12 * t.oct + KEY[h % 5] + (h >>> 8 & 1 ? 12 : 0); }
+  function pt(r, a) { a *= 2 * Math.PI; return (340 + r * Math.sin(a)).toFixed(2) + " " + (340 - r * Math.cos(a)).toFixed(2); }
+  function wedge(r0, r1, a0, a1) {          // an annular sector, angles in turns from the top, clockwise
+    return "M" + pt(r1, a0) + "A" + r1 + " " + r1 + " 0 0 1 " + pt(r1, a1) + "L" + pt(r0, a1) + "A" + r0 + " " + r0 + " 0 0 0 " + pt(r0, a0) + "Z";
+  }
+  svg.appendChild(el("circle", { cx: 340, cy: 340, r: 1.24 * R, fill: "#050505" }));
+  for (var i = 0; i < 16; i++) {             // the numbers: track A's steps, 1 at the top
+    var a = 2 * Math.PI * i / 16, num = el("text", { x: 340 + 1.12 * R * Math.sin(a), y: 340 - 1.12 * R * Math.cos(a), "text-anchor": "middle",
+      "dominant-baseline": "central", fill: "#d9d2c6", "font-size": 0.13 * R, "font-weight": 700, "font-family": "'Barlow Semi Condensed', sans-serif" });
+    num.textContent = i + 1; svg.appendChild(num);
+  }
+  T.forEach(function (t) {
+    t.wedges = [];
+    for (var i = 0; i < t.n; i++) {          // each step's wedge centred on its angle, as a dartboard's are
+      var w = el("path", { d: wedge(t.r[0] * R, t.r[1] * R, (i - 0.5) / t.n, (i + 0.5) / t.n), stroke: WIRE, "stroke-width": 2, "stroke-linejoin": "round" });
+      svg.appendChild(w); t.wedges.push(w);
     }
     var row = document.createElement("label"); row.className = "trk";
     row.innerHTML = '<b style="color:' + t.col + '">' + t.k + '</b><input type="range" min="0" max="' + t.n + '" value="' + t.hits + '" style="accent-color:' + t.col + '" aria-label="Track ' + t.k + ': how many of its ' + t.n + ' steps sound"><output></output>';
@@ -180,10 +191,13 @@
     row.querySelector("input").addEventListener("input", function () { t.hits = +this.value; paint(t); });
     paint(t);
   });
-  var hand = el("line", { x1: 340, y1: 340, x2: 340, y2: 10, stroke: "#f4efe6", "stroke-width": 8, "stroke-linecap": "round" });
-  svg.appendChild(hand); svg.appendChild(el("circle", { cx: 340, cy: 340, r: 16, fill: "#f4efe6" }));
+  svg.appendChild(el("circle", { cx: 340, cy: 340, r: 0.12 * R, fill: "#1e7a4c", stroke: WIRE, "stroke-width": 2 }));
+  svg.appendChild(el("circle", { cx: 340, cy: 340, r: 0.05 * R, fill: "#e0412b", stroke: WIRE, "stroke-width": 2 }));
+  // the beam: a sixteenth of the board, lit, its leading edge on the beat
+  var hand = el("path", { d: wedge(0.12 * R, R, -1 / 16, 0), fill: "#fffaf0", opacity: 0.2, "pointer-events": "none" });
+  svg.appendChild(hand);
   function paint(t) {
-    t.dots.forEach(function (d, i) { var h = on(t, i); d.setAttribute("r", h ? 24 : 9); d.setAttribute("fill", h ? t.col : "#3a3631"); });
+    t.wedges.forEach(function (w, i) { w.setAttribute("fill", on(t, i) ? t.col : t.rest[i % 2]); });
     t.out.textContent = t.hits + " of " + t.n;
   }
 
@@ -208,9 +222,9 @@
     at = (at + dt / BAR) % 1;
     hand.setAttribute("transform", "rotate(" + (at * 360).toFixed(2) + " 340 340)");
     T.forEach(function (t) {
-      var a = Math.floor(was * t.n), b = Math.floor(at * t.n);
+      var a = Math.floor(was * t.n + 0.5) % t.n, b = Math.floor(at * t.n + 0.5) % t.n;
       if (a === b && dt) return;
-      if (on(t, b)) { play(t, b); var d = t.dots[b]; d.setAttribute("fill", "#f4efe6"); setTimeout(function () { if (on(t, b)) d.setAttribute("fill", t.col); }, 110); }
+      if (on(t, b)) { play(t, b); var d = t.wedges[b]; d.setAttribute("fill", "#ffffff"); setTimeout(function () { if (on(t, b)) d.setAttribute("fill", t.col); }, 110); }
     });
   }
   function go() { if (running && !raf) raf = requestAnimationFrame(frame); }
@@ -232,7 +246,7 @@
 </script>
 <script>
 /* the wall down the sides: each tile a pixel picture of a pattern DROVER could play, either the four tracks as rows
-   of steps or one track as a ring, in the tracks' colours; they twinkle like lights and now and then change */
+   of steps or one track as a dartboard, in the tracks' colours; they twinkle like lights and now and then change */
 (function () {
   "use strict";
   var wall = document.getElementById("wall"), COL = ["#ff6a1f", "#3fe0d0", "#e8c22a", "#c77dff"];
@@ -248,14 +262,17 @@
     }
     return c.toDataURL();
   }
-  function ring() {                          // one track round a ring, its hits lit and its rests dim
+  function ring() {                          // one track as a dartboard: its hits lit, its rests the board's black and cream
     var c = document.createElement("canvas"); c.width = c.height = 16; var g = c.getContext("2d");
     var col = COL[rnd(4)], n = [8, 12, 16][rnd(3)], steps = euclid(n, 2 + rnd(n / 2), rnd(n));
-    steps.forEach(function (on, i) {
-      var a = 2 * Math.PI * i / n, x = Math.round(7.5 + 6.2 * Math.sin(a)), y = Math.round(7.5 - 6.2 * Math.cos(a));
-      g.globalAlpha = on ? 1 : .35; g.fillStyle = on ? col : "#8a847c"; g.fillRect(x, y, 2, 2);
-    });
-    g.globalAlpha = 1; g.fillStyle = col; g.fillRect(7, 7, 2, 2);
+    for (var y = 0; y < 16; y++) for (var x = 0; x < 16; x++) {
+      var dx = x + 0.5 - 8, dy = y + 0.5 - 8, r = Math.sqrt(dx * dx + dy * dy);
+      if (r > 7.6) continue;
+      if (r < 2.3) { g.globalAlpha = 1; g.fillStyle = r < 1.2 ? "#e0412b" : "#1e7a4c"; g.fillRect(x, y, 1, 1); continue; }
+      var i = Math.floor(((Math.atan2(dx, -dy) / (2 * Math.PI) + 1) * n + 0.5)) % n, on = steps[i];
+      g.globalAlpha = on ? 1 : .45; g.fillStyle = on ? col : (i % 2 ? "#e3d6bb" : "#3a3631"); g.fillRect(x, y, 1, 1);
+    }
+    g.globalAlpha = 1;
     return c.toDataURL();
   }
   for (var i = 0; i < 24; i++) PICS.push(i % 2 ? grid() : ring());
